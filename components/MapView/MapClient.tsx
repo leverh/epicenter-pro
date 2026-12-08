@@ -9,6 +9,11 @@ import 'leaflet/dist/leaflet.css';
 
 interface MapClientProps { earthquakes: Earthquake[]; }
 
+const CARTO_KEY = process.env.NEXT_PUBLIC_CARTO_KEY;
+const TILE_URL =
+  'https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}{r}.png' +
+  (CARTO_KEY ? `?key=${CARTO_KEY}` : '');
+
 function getRadius(magnitude: number | null): number {
   return Math.max(3, (magnitude ?? 0) * 2.4);
 }
@@ -50,11 +55,7 @@ export default function MapClient({ earthquakes }: MapClientProps) {
       attributionControl={false}
       style={{ height: '100%', width: '100%' }}
     >
-      <TileLayer
-        url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-        subdomains="abcd"
-        maxZoom={9}
-      />
+      <TileLayer url={TILE_URL} maxZoom={9} />
 
       {earthquakes.map((quake) => {
         const [lon, lat, depth] = quake.geometry.coordinates;

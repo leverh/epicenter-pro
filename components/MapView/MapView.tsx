@@ -38,6 +38,17 @@ export default function MapView({ earthquakes }: MapViewProps) {
         <span className={styles.overlayCount}>{earthquakes.length.toLocaleString()}</span>
       </div>
 
+      <div className={styles.attribution}>
+        ©{' '}
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">
+          OpenStreetMap
+        </a>{' '}
+        contributors ©{' '}
+        <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">
+          CARTO
+        </a>
+      </div>
+
       <div className={styles.overlayLegend} aria-label="Depth colour legend">
         {LEGEND.map(({ color, label }) => (
           <span key={label} className={styles.legendItem}>

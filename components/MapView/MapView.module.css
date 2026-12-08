@@ -81,6 +81,21 @@
   color: var(--text-secondary);
 }
 
+.attribution {
+  position: absolute;
+  bottom: var(--sp-4);
+  right: var(--sp-4);
+  z-index: 500;
+  padding: 4px 9px;
+  background: rgba(6, 8, 11, 0.78);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--text-muted);
+}
+.attribution a { color: var(--text-secondary); }
+.attribution a:hover { color: var(--cyan-300); }
+
 /* Popup */
 .popupInner { min-width: 180px; }
 .popupPlace {
